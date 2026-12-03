@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>تَرْتِيل | TARTIL PRO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:22px 16px 35px;
+  font-family:Tahoma,Arial,sans-serif;
+  color:#fff;
+  background:linear-gradient(160deg,#06172d,#0b2946 55%,#073b3b);
+  min-height:100vh;
+}
+.header{
+  text-align:center;
+  padding:25px 12px;
+  margin-bottom:22px;
+  border:1px solid #ffffff20;
+  border-radius:24px;
+  background:linear-gradient(135deg,#123f79,#087c70);
+  box-shadow:0 12px 35px #0005;
+}
+.logo{font-size:42px;margin-bottom:8px}
+h1{margin:5px 0;font-size:27px;letter-spacing:1px}
+.subtitle{color:#d5e9f5;font-size:13px;line-height:1.9}
+.section-title{
+  margin:22px 4px 13px;
+  font-size:16px;
+  color:#b8e9e3;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.item{
+  border:1px solid #ffffff25;
+  border-radius:17px;
+  min-height:92px;
+  padding:15px 9px;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  font-family:inherit;
+  cursor:pointer;
+  box-shadow:0 7px 18px #0004;
+  transition:transform .15s,filter .15s;
+}
+.item:active{transform:scale(.96);filter:brightness(1.2)}
+.blue{background:linear-gradient(135deg,#1769c2,#123b83)}
+.green{background:linear-gradient(135deg,#079b83,#075b55)}
+.item .emoji{display:block;font-size:25px;margin-bottom:9px}
+.footer{
+  text-align:center;
+  color:#a9c8d7;
+  font-size:12px;
+  margin-top:27px;
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">📖</div>
+  <h1>تَرْتِيل</h1>
+  <div style="font-size:13px;letter-spacing:3px">TARTIL PRO</div>
+  <p class="subtitle">رفيقك في رحلة القرآن والذكر والطاعة<br>نسأل الله أن يجعل هذا العمل خالصاً لوجهه الكريم</p>
+</header>
+
+<div class="section-title">🌿 الأقسام الرئيسية</div>
+<main class="grid">
+  <button class="item blue" onclick="openSection('quran')"><span class="emoji">📖</span>القرآن الكريم</button>
+  <button class="item green" onclick="openSection('recitations')"><span class="emoji">🎧</span>التلاوات</button>
+  <button class="item green" onclick="openSection('duaa')"><span class="emoji">🤲</span>الأدعية</button>
+  <button class="item blue" onclick="openSection('azkar')"><span class="emoji">📿</span>الأذكار</button>
+  <button class="item blue" onclick="openSection('hadith')"><span class="emoji">📚</span>الأحاديث</button>
+  <button class="item green" onclick="openSection('prayer')"><span class="emoji">🕌</span>مواقيت الصلاة</button>
+  <button class="item green" onclick="openSection('tafsir')"><span class="emoji">📖</span>تفسير آية</button>
+  <button class="item blue" onclick="openSection('allah_names')"><span class="emoji">🌟</span>أسماء الله الحسنى</button>
+  <button class="item blue" onclick="openSection('daily_message')"><span class="emoji">💌</span>رسالة إيمانية يومية</button>
+  <button class="item green" onclick="openSection('tasbeeh')"><span class="emoji">📿</span>المسبحة الإلكترونية</button>
+  <button class="item green" onclick="openSection('stories')"><span class="emoji">📜</span>قصص إسلامية</button>
+  <button class="item blue" onclick="openSection('quiz')"><span class="emoji">🎯</span>اختبر معلوماتك</button>
+  <button class="item blue" onclick="openSection('profile')"><span class="emoji">👤</span>ملفي الشخصي</button>
+  <button class="item green" onclick="openSection('about')"><span class="emoji">ℹ️</span>عن البوت</button>
+  <button class="item green" onclick="openSection('developer')"><span class="emoji">👨‍💻</span>المطور</button>
+</main>
+
+<footer class="footer">تَرْتِيل | TARTIL PRO<br>اللهم اجعل القرآن ربيع قلوبنا 🌿</footer>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+function openSection(section) {
+  if (tg && tg.initData) {
+    tg.sendData(section);
+  } else {
+    alert("افتح الواجهة من داخل بوت ترتيل على تيليجرام.");
+  }
+}
+</script>
+</body>
+</html>
